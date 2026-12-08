@@ -1,5 +1,7 @@
 # Máquina de Café con TDD
 
+[![CI Pipeline](https://github.com/Starling2001-STCODE/maquina-cafe-tdd/actions/workflows/ci-pipeline.yml/badge.svg)](https://github.com/Starling2001-STCODE/maquina-cafe-tdd/actions/workflows/ci-pipeline.yml)
+
 Práctica de **Desarrollo Basado en Pruebas (TDD)**: una máquina dispensadora de café en Java, construida a partir de los casos de prueba en JUnit de la guía.
 
 - **Estudiante:** Starling Daniel Rosario Franco · Matrícula 2018-6931
@@ -23,6 +25,12 @@ Requiere Java 11 o superior.
 |---|---|
 | Pruebas | `ejecutar-pruebas.bat`, `mvn test` o, en Eclipse, *Run As → JUnit Test* |
 | Aplicación | `ejecutar-app.bat` o la clase `maquinacafe.App` |
+
+## Integración continua (CI/CD)
+
+El workflow [`.github/workflows/ci-pipeline.yml`](.github/workflows/ci-pipeline.yml) se ejecuta con GitHub Actions en cada `push` y cada `pull_request`: clona el repositorio, prepara el entorno, instala Java 11 y corre `mvn test` con las 23 pruebas JUnit. Si alguna prueba falla, el pipeline se marca en rojo.
+
+Ramas: `main` (versión estable), `develop` (integración) y `feature/*` (nuevas funcionalidades, que entran a `develop` por pull request).
 
 ## Estructura
 
