@@ -1,0 +1,22 @@
+name: CI Pipeline
+on: [push, pull_request]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Clonar repositorio
+        uses: actions/checkout@v3
+      - name: Configurar entorno
+        run: echo "Configurando entorno de compilación"
+      - name: Compilar proyecto
+        run: echo "Ejecutando compilación"
+
+      # Pasos agregados: compilan el código y corren las pruebas JUnit del proyecto TDD
+      - name: Instalar Java 11
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '11'
+          cache: maven
+      - name: Compilar y ejecutar pruebas JUnit
+        run: mvn -B test
